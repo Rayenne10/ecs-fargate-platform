@@ -66,7 +66,7 @@ jobs:
           [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo 'Invalid release SHA'; exit 1; }
           if [ "$OPERATION" != rollback ] && [ "$OPERATION" != destroy ] && [ "$RELEASE_SHA" != "$GITHUB_SHA" ]; then echo 'Use rollback to select an older release'; exit 1; fi
           echo "TF_VAR_app_revision=$RELEASE_SHA" >> "$GITHUB_ENV"
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
